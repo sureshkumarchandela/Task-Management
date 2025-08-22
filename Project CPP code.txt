@@ -1,0 +1,153 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+
+// Represents a single task with a description and a completed status.
+class Task {
+public:
+    std::string description;
+    bool completed;
+
+    Task(std::string desc) : description(desc), completed(false) {}
+};
+
+// --- Function Prototypes ---
+void addTask(std::vector<Task> &tasks);
+void viewTasks(const std::vector<Task> &tasks);
+void markTaskCompleted(std::vector<Task> &tasks);
+void removeTask(std::vector<Task> &tasks);
+void saveTasksToFile(const std::vector<Task> &tasks);
+void loadTasksFromFile(std::vector<Task> &tasks);
+
+int main() {
+    std::vector<Task> tasks;
+    loadTasksFromFile(tasks); // Load existing tasks at the start
+
+    int choice = 0;
+    while (choice != 5) {
+        // Display the menu
+        std::cout << "\n--- To-Do List Menu ---\n";
+        std::cout << "1. Add Task\n";
+        std::cout << "2. View Tasks\n";
+        std::cout << "3. Mark Task as Completed\n";
+        std::cout << "4. Remove Task\n";
+        std::cout << "5. Exit\n";
+        std::cout << "Enter your choice: ";
+        std::cin >> choice;
+
+        // Clear the input buffer before getting string input
+        std::cin.ignore(); 
+
+        switch (choice) {
+            case 1:
+                addTask(tasks);
+                break;
+            case 2:
+                viewTasks(tasks);
+                break;
+            case 3:
+                markTaskCompleted(tasks);
+                break;
+            case 4:
+                removeTask(tasks);
+                break;
+            case 5:
+                std::cout << "Saving tasks and exiting.\n";
+                break;
+            default:
+                std::cout << "Invalid choice. Please try again.\n";
+                break;
+        }
+    }
+
+    saveTasksToFile(tasks); // Save tasks before exiting
+    return 0;
+}
+
+// --- Function Definitions ---
+
+// Adds a new task to the list.
+void addTask(std::vector<Task> &tasks) {
+    std::cout << "Enter task description: ";
+    std::string description;
+    std::getline(std::cin, description);
+    tasks.push_back(Task(description));
+    std::cout << "Task added.\n";
+}
+
+// Displays all tasks in the list.
+void viewTasks(const std::vector<Task> &tasks) {
+    std::cout << "\n--- Your Tasks ---\n";
+    if (tasks.empty()) {
+        std::cout << "No tasks to show.\n";
+    } else {
+        for (size_t i = 0; i < tasks.size(); ++i) {
+            std::cout << i + 1 << ". "
+                      << (tasks[i].completed ? "[X] " : "[ ] ")
+                      << tasks[i].description << "\n";
+        }
+    }
+}
+
+// Marks a specific task as completed.
+void markTaskCompleted(std::vector<Task> &tasks) {
+    viewTasks(tasks);
+    if (tasks.empty()) return;
+
+    std::cout << "Enter the number of the task to mark as completed: ";
+    int taskNumber;
+    std::cin >> taskNumber;
+
+    if (taskNumber > 0 && taskNumber <= tasks.size()) {
+        tasks[taskNumber - 1].completed = true;
+        std::cout << "Task marked as completed.\n";
+    } else {
+        std::cout << "Invalid task number.\n";
+    }
+}
+
+// Removes a specific task from the list.
+void removeTask(std::vector<Task> &tasks) {
+    viewTasks(tasks);
+    if (tasks.empty()) return;
+
+    std::cout << "Enter the number of the task to remove: ";
+    int taskNumber;
+    std::cin >> taskNumber;
+
+    if (taskNumber > 0 && taskNumber <= tasks.size()) {
+        tasks.erase(tasks.begin() + taskNumber - 1);
+        std::cout << "Task removed.\n";
+    } else {
+        std::cout << "Invalid task number.\n";
+    }
+}
+
+// Saves the current list of tasks to "tasks.txt".
+void saveTasksToFile(const std::vector<Task> &tasks) {
+    std::ofstream outFile("tasks.txt");
+    if (outFile.is_open()) {
+        for (const auto &task : tasks) {
+            outFile << task.completed << "\n";
+            outFile << task.description << "\n";
+        }
+        outFile.close();
+    }
+}
+
+// Loads tasks from "tasks.txt" into the program.
+void loadTasksFromFile(std::vector<Task> &tasks) {
+    std::ifstream inFile("tasks.txt");
+    if (inFile.is_open()) {
+        std::string description;
+        bool completed;
+
+        while (inFile >> completed && std::getline(inFile >> std::ws, description)) {
+            Task loadedTask(description);
+            loadedTask.completed = completed;
+            tasks.push_back(loadedTask);
+        }
+        inFile.close();
+    }
+}
