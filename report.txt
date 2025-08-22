@@ -1,0 +1,57 @@
+Command-Line Task Management Application
+Author: Suresh Kumar Chandela
+Date: April 22, 2025
+Language: C++
+
+1. Introduction
+This project is a command-line Task Management application built in C++. The primary goal of this software is to provide users with a simple yet effective tool to create, track, and manage their daily tasks. By leveraging fundamental C++ concepts, the application offers persistence, meaning the user's task list is saved even after the program is closed and is reloaded upon restart. The program is designed with a user-friendly, menu-driven interface, making it accessible and easy to operate directly from a terminal.
+
+2. Core Features
+The application is equipped with the essential functionalities required for effective task management:
+
+Add Task: Allows the user to add a new task with a textual description.
+
+View Tasks: Displays the complete list of tasks, each clearly marked with an index number and its current completion status ([X] for completed, [ ] for pending).
+
+Mark Task as Completed: Users can update the status of a pending task to "completed" by selecting its corresponding index number.
+
+Remove Task: Provides the functionality to permanently delete a task from the list.
+
+Data Persistence: Tasks are automatically saved to a local file (tasks.txt) upon exiting the program and are loaded back into memory when the application is launched again.
+
+3. Technical Overview
+The project is implemented entirely in C++ and relies on standard libraries.
+
+Object-Oriented Design: A Task class is used to model each task, encapsulating its description (string) and completed (boolean) status. This approach keeps the data well-organized and easy to manage.
+
+Data Structure: A std::vector<Task> is the core data structure used to store the list of task objects in memory. The vector's dynamic nature is ideal for a list that can grow or shrink as the user adds or removes tasks.
+
+File I/O: The <fstream> library is used for data persistence. The application saves the tasks to tasks.txt using std::ofstream and loads them using std::ifstream. The data is stored in a simple, human-readable format.
+
+User Interface: The UI is managed through the <iostream> library, featuring a while loop for the main menu and a switch statement to handle user input, creating an interactive command-line experience.
+
+4. Program Workflow
+The program operates on a simple and logical flow:
+
+Initialization: Upon starting, the main() function calls loadTasksFromFile() to populate the tasks vector with any previously saved data from tasks.txt.
+
+Menu Loop: The program enters a while loop that continuously displays the main menu of options to the user.
+
+User Input: The application waits for the user to enter a choice (1-5).
+
+Action Execution: Based on the user's input, the switch statement calls the corresponding function (addTask, viewTasks, etc.).
+
+Termination: If the user selects '5', the loop terminates. The saveTasksToFile() function is then called to write the current state of the tasks vector to tasks.txt before the program exits.
+
+5. Conclusion and Future Improvements
+This project successfully implements a functional and persistent Task Management application using core C++ principles. It serves as an excellent demonstration of object-oriented programming, data structures, and file handling.
+
+For future development, the application could be enhanced with the following features:
+
+Task Priorities: Adding a priority level (e.g., High, Medium, Low) to each task.
+
+Deadlines: Including due dates for tasks.
+
+Editing Tasks: Allowing users to modify the description of an existing task.
+
+Improved Error Handling: Adding more robust checks for invalid user input.
