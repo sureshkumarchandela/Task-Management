@@ -1,0 +1,24 @@
+This is a program that allows a user to add tasks, view all tasks, mark tasks as completed, and remove tasks.
+This project covers fundamental concepts like classes, objects, vectors, and file I/O without being overly complex.
+The list will be saved to a file so the tasks are not lost when the program closes.
+Core Features:
+   Add a Task: Users can add a new task description to their list.
+
+   View Tasks: Display all tasks with their completion status and an index number.
+
+  Mark Task as Complete: Users can mark a task as done using its index number.
+
+  Remove Task: Users can permanently delete a task from the list using its index number.
+
+  Save and Load: The to-do list is automatically saved to a file named tasks.txt and loaded when the program starts.
+  
+  C++ Concepts Used
+      Classes and Objects: To create a Task blueprint and individual task objects.
+
+      Vectors: To hold the list of task objects in memory.
+
+      File I/O (<fstream>): To read from and write tasks to a file.
+
+      Input/Output (<iostream>): For user interaction in the console.
+
+      Control Structures: while loop for the main menu and switch statement for handling user choices.
